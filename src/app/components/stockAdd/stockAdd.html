@@ -1,0 +1,75 @@
+<div class="card">
+  <div class="card-header">
+    <h3 class="mb-0">Agregar Nuevo Stock</h3>
+  </div>
+  <div class="card-body">
+    <form [formGroup]="stockForm" (ngSubmit)="addStock()" autocomplete="off">
+      
+      <!-- Campo Nombre -->
+      <div class="mb-3">
+        <label for="name" class="form-label">Nombre del Producto</label>
+        <input 
+          type="text" 
+          id="name"
+          class="form-control"
+          [class.is-valid]="isFieldValid('name')"
+          [class.is-invalid]="isFieldInvalid('name')"
+          placeholder="Ingrese el nombre del producto" 
+          formControlName="name">
+        
+        <div class="invalid-feedback" *ngIf="isFieldInvalid('name')">
+          {{ getFieldError('name') }}
+        </div>
+        <div class="valid-feedback" *ngIf="isFieldValid('name')">
+          ¡Perfecto!
+        </div>
+      </div>
+
+      <!-- Campo Cantidad -->
+      <div class="mb-3">
+        <label for="cantidad" class="form-label">Cantidad</label>
+        <input 
+          type="number" 
+          id="cantidad"
+          class="form-control"
+          [class.is-valid]="isFieldValid('cantidad')"
+          [class.is-invalid]="isFieldInvalid('cantidad')"
+          placeholder="Ingrese la cantidad" 
+          formControlName="cantidad"
+          min="1">
+        
+        <div class="invalid-feedback" *ngIf="isFieldInvalid('cantidad')">
+          {{ getFieldError('cantidad') }}
+        </div>
+        <div class="valid-feedback" *ngIf="isFieldValid('cantidad')">
+          ¡Perfecto!
+        </div>
+      </div>
+
+      <!-- Botón de envío -->
+      <div class="d-grid">
+        <button 
+          type="submit" 
+          class="btn btn-primary"
+          [disabled]="stockForm.invalid">
+          <i class="bi bi-plus-circle me-2"></i>
+          Agregar Stock
+        </button>
+      </div>
+
+      <!-- Debug info (solo para desarrollo) -->
+      <div class="mt-4 p-3 bg-light rounded" *ngIf="false">
+        <h6>Estado del Formulario (Debug):</h6>
+        <p><strong>Válido:</strong> {{ stockForm.valid }}</p>
+        <p><strong>Tocado:</strong> {{ stockForm.touched }}</p>
+        <p><strong>Valor:</strong> {{ stockForm.value | json }}</p>
+        <p><strong>Errores Nombre:</strong> {{ stockForm.get('name')?.errors | json }}</p>
+        <p><strong>Errores Cantidad:</strong> {{ stockForm.get('cantidad')?.errors | json }}</p>
+      </div>
+    </form>
+    <div class="alert alert-success mt-3" *ngIf="successMessage">
+      <i class="bi bi-check-circle me-2"></i>
+      {{ successMessage }}
+    </div>
+  </div>
+</div>
